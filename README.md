@@ -37,5 +37,18 @@ Claude Code loads the shared rules into every session through one line in
 @~/development/engineering-rules/ENGINEERING.md
 ```
 
+Cloud sessions on claude.ai/code have no local clone and cannot clone a second
+repository. There the setup script of the personal environment downloads the rules
+as the session's `~/.claude/CLAUDE.md`; the environment's network access must allow
+`raw.githubusercontent.com`:
+
+```sh
+mkdir -p ~/.claude
+curl -fsSL https://raw.githubusercontent.com/FriedemannUde/engineering-rules/main/ENGINEERING.md -o ~/.claude/CLAUDE.md
+```
+
+The environment caches its setup, so a change to the rules reaches cloud sessions
+once the script reruns.
+
 Rules guide an agent but do not bind it. What must never happen belongs in CI, hooks
 and permissions.
